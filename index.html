@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country Information App</title>
+  <!-- Link our external CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>🌍 Country Explorer</h1>
+      <p>Search any country to view its flag, capital, population, and currency.</p>
+    </header>
+
+    <!-- Search Form -->
+    <form id="search-form" class="search-box">
+      <input 
+        type="text" 
+        id="country-input" 
+        placeholder="Enter a country name (e.g., Kenya, Japan)..." 
+        required 
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- Quick Example Buttons for Easy Testing -->
+    <div class="quick-picks">
+      <span>Try:</span>
+      <button type="button" class="chip" data-country="Kenya">Kenya</button>
+      <button type="button" class="chip" data-country="Japan">Japan</button>
+      <button type="button" class="chip" data-country="Brazil">Brazil</button>
+      <button type="button" class="chip" data-country="Germany">Germany</button>
+    </div>
+
+    <!-- Status Messages (Loading & Errors) -->
+    <p id="status-message" class="status hidden"></p>
+
+    <!-- Result Card (Hidden until a country is found) -->
+    <section id="result-card" class="card hidden">
+      <img id="country-flag" src="" alt="Country Flag" />
+      <h2 id="country-name">Country Name</h2>
+
+      <ul class="details-list">
+        <li><strong>Capital:</strong> <span id="country-capital">-</span></li>
+        <li><strong>Region:</strong> <span id="country-region">-</span></li>
+        <li><strong>Population:</strong> <span id="country-population">-</span></li>
+        <li><strong>Currency:</strong> <span id="country-currency">-</span></li>
+        <li><strong>Languages:</strong> <span id="country-languages">-</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Link our external JavaScript file at the bottom so HTML loads first -->
+  <script src="script.js"></script>
+</body>
+</html>
