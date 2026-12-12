@@ -1,17 +1,31 @@
-/* Reset default browser spacing */
+/* 1. Color Palette Variables */
+:root {
+  --bg-mist: #EFF3F1;       /* Soft off-white background */
+  --slate-dark: #22333B;    /* Deep charcoal-navy for text & header */
+  --sage-primary: #5E8B7E;  /* Muted sage green for buttons & accents */
+  --sage-hover: #4c7368;    /* Slightly darker sage for hover states */
+  --sand-accent: #C7A17A;   /* Warm sand/tan for highlights & borders */
+  --white: #ffffff;
+}
+
+/* 2. Global Reset & Typography */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 body {
-  background-color: #f0f4f8;
-  color: #1e293b;
+  background-color: var(--bg-mist);
+  /* Subtle modern radial glow in the background */
+  background-image: radial-gradient(circle at top right, rgba(94, 139, 126, 0.12), transparent 45%),
+                    radial-gradient(circle at bottom left, rgba(199, 161, 122, 0.14), transparent 45%);
+  color: var(--slate-dark);
   display: flex;
   justify-content: center;
-  padding: 40px 16px;
+  align-items: flex-start;
+  padding: 48px 16px;
   min-height: 100vh;
 }
 
@@ -20,145 +34,282 @@ body {
   max-width: 480px;
 }
 
-header {
+/* 3. Captivating Hero Header Styling */
+.hero-header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 
-header h1 {
-  font-size: 1.8rem;
-  margin-bottom: 8px;
-  color: #0f172a;
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--white);
+  border: 1.5px solid rgba(94, 139, 126, 0.35);
+  color: var(--slate-dark);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(34, 51, 59, 0.05);
 }
 
-header p {
-  color: #475569;
-  font-size: 0.95rem;
+/* Animated Live Pulse Indicator */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--sage-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(94, 139, 126, 0.7);
+  animation: pulseRing 2s infinite;
 }
 
-/* Search Input and Button */
+.hero-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--slate-dark);
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.hero-header h1 .highlight {
+  color: var(--sage-primary);
+  position: relative;
+}
+
+/* Subtle warm sand underline accent under "Pulse" */
+.hero-header h1 .highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 6px;
+  background-color: rgba(199, 161, 122, 0.45);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.hero-header p {
+  color: #4a5d66;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(94, 139, 126, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(94, 139, 126, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(94, 139, 126, 0);
+  }
+}
+/* 4. Modern Pill-Style Search Bar */
 .search-box {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  background: var(--white);
+  padding: 6px;
+  border-radius: 14px;
+  border: 2px solid rgba(34, 51, 59, 0.12);
+  box-shadow: 0 8px 20px rgba(34, 51, 59, 0.06);
+  margin-bottom: 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--sage-primary);
+  box-shadow: 0 8px 24px rgba(94, 139, 126, 0.18);
 }
 
 .search-box input {
   flex: 1;
-  padding: 12px 16px;
-  border: 2px solid #cbd5e1;
-  border-radius: 8px;
+  border: none;
+  background: transparent;
+  padding: 12px 14px;
   font-size: 1rem;
+  color: var(--slate-dark);
   outline: none;
-  transition: border-color 0.2s;
 }
 
-.search-box input:focus {
-  border-color: #2563eb;
+.search-box input::placeholder {
+  color: #82939b;
 }
 
 .search-box button {
-  padding: 12px 20px;
-  background-color: #2563eb;
-  color: white;
+  padding: 12px 22px;
+  background-color: var(--sage-primary);
+  color: var(--white);
   border: none;
-  border-radius: 8px;
-  font-size: 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .search-box button:hover {
-  background-color: #1d4ed8;
+  background-color: var(--sage-hover);
+  transform: translateY(-1px);
 }
 
-/* Quick Pick Chips */
+.search-box button:active {
+  transform: translateY(0);
+}
+
+/* 5. Quick Pick Chips */
 .quick-picks {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 24px;
   font-size: 0.85rem;
-  color: #64748b;
+  color: #4a5d66;
 }
 
 .chip {
-  background-color: #e2e8f0;
-  border: none;
-  padding: 4px 12px;
+  background-color: var(--white);
+  border: 1.5px solid rgba(199, 161, 122, 0.55);
+  padding: 5px 14px;
   border-radius: 999px;
   cursor: pointer;
   font-size: 0.85rem;
-  color: #334155;
-  transition: background-color 0.2s;
+  font-weight: 500;
+  color: var(--slate-dark);
+  transition: all 0.2s ease;
 }
 
 .chip:hover {
-  background-color: #cbd5e1;
+  background-color: var(--sand-accent);
+  border-color: var(--sand-accent);
+  color: var(--white);
+  transform: translateY(-1px);
 }
 
-/* Status & Error Messages */
+/* 6. Status & Error Alerts */
 .status {
   text-align: center;
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-size: 0.92rem;
   font-weight: 500;
 }
 
-.status.error {
-  background-color: #fee2e2;
-  color: #b91c1c;
-}
-
 .status.loading {
-  background-color: #e0f2fe;
-  color: #0369a1;
+  background-color: rgba(94, 139, 126, 0.15);
+  color: var(--slate-dark);
+  border: 1px solid rgba(94, 139, 126, 0.35);
 }
 
-/* Country Result Card */
+.status.error {
+  background-color: rgba(199, 161, 122, 0.22);
+  color: #7a3e1d;
+  border: 1px solid var(--sand-accent);
+}
+
+/* 7. Modern Country Result Card */
 .card {
-  background-color: #ffffff;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background-color: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(34, 51, 59, 0.1);
+  border: 1px solid rgba(34, 51, 59, 0.08);
   text-align: center;
+  position: relative;
+  animation: fadeSlideUp 0.35s ease-out;
+}
+
+/* Deep Slate Top Banner behind the Flag */
+.card::before {
+  content: "";
+  display: block;
+  height: 95px;
+  background: linear-gradient(135deg, var(--slate-dark) 0%, #2f4650 100%);
+  border-bottom: 4px solid var(--sand-accent);
 }
 
 .card img {
-  width: 160px;
-  height: auto;
-  border-radius: 6px;
-  border: 1px solid #e2e8f0;
-  margin-bottom: 16px;
+  width: 150px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 4px solid var(--white);
+  box-shadow: 0 8px 18px rgba(34, 51, 59, 0.18);
+  margin-top: -52px; /* Overlaps the dark header banner cleanly */
+  margin-bottom: 14px;
+  background-color: var(--bg-mist);
 }
 
 .card h2 {
-  font-size: 1.5rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--slate-dark);
   margin-bottom: 20px;
-  color: #0f172a;
+  padding: 0 24px;
 }
 
+/* 8. Clean Data Rows */
 .details-list {
   list-style: none;
+  padding: 0 24px 24px;
   text-align: left;
 }
 
 .details-list li {
-  padding: 10px 0;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  background-color: var(--bg-mist);
+  border-radius: 10px;
+  border-left: 4px solid var(--sage-primary);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
+  font-size: 0.95rem;
 }
 
 .details-list li:last-child {
-  border-bottom: none;
+  margin-bottom: 0;
+  border-left-color: var(--sand-accent);
 }
 
-/* Utility Class to Hide Elements */
+.details-list li strong {
+  color: #4a5d66;
+  font-weight: 600;
+}
+
+.details-list li span {
+  color: var(--slate-dark);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Smooth Entrance Animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility Class */
 .hidden {
   display: none;
 }
